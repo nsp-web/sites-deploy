@@ -1,0 +1,60 @@
+name: Sync published landing pages
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/sync.yml
+      - sources.json
+      - sync.mjs
+      - sync.test.mjs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-landing-pages
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'nsp-web/sites-deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+      - name: Test the sync rules
+        run: node --test sync.test.mjs
+      - name: Update public pages
+        shell: bash
+        run: |
+          scratch="$(mktemp -d)"
+          for repo in elena-sites irina-sites urusel-sites; do
+            url="https://github.com/nsp-web/$repo.git"
+            revision="$(git ls-remote --exit-code "$url" refs/heads/main | cut -f1)"
+            printf '%s %s\n' "$repo" "$revision" >> "$scratch/revisions.txt"
+          done
+          if [ -f source-revisions.txt ] && cmp -s source-revisions.txt "$scratch/revisions.txt"; then
+            echo "No source changes."
+            exit 0
+          fi
+          while read -r repo revision; do
+            git init -q "$scratch/$repo"
+            git -C "$scratch/$repo" fetch --depth=1 "https://github.com/nsp-web/$repo.git" "$revision"
+            git -C "$scratch/$repo" checkout --detach FETCH_HEAD
+          done < "$scratch/revisions.txt"
+          node sync.mjs "$scratch"
+          cp "$scratch/revisions.txt" source-revisions.txt
+          git add -- public source-revisions.txt
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Refresh published landing pages'
+          git push origin HEAD:refs/heads/main
