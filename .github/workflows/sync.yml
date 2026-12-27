@@ -39,7 +39,7 @@ jobs:
             revision="$(git ls-remote --exit-code "$url" refs/heads/main | cut -f1)"
             printf '%s %s\n' "$repo" "$revision" >> "$scratch/revisions.txt"
           done
-          if [ -f source-revisions.txt ] && cmp -s source-revisions.txt "$scratch/revisions.txt"; then
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ -f source-revisions.txt ] && cmp -s source-revisions.txt "$scratch/revisions.txt"; then
             echo "No source changes."
             exit 0
           fi
