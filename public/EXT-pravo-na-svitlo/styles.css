@@ -1,0 +1,173 @@
+:root {
+  color-scheme: light;
+  --ink: #202722;
+  --muted: #4d594f;
+  --paper: #f9f8f3;
+  --leaf: #e8eee5;
+  --pine: #172a25;
+  --poppy: #a13c36;
+  --light: #fffaf0;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: system-ui, 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); }
+h1, h2, p, ul { margin: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 400; }
+h2 { font-size: 2.75rem; line-height: 1.09; text-wrap: balance; }
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap { width: min(72rem, calc(100% - 5rem)); margin-inline: auto; }
+.section { padding-block: 5rem; }
+.prose { display: grid; gap: 1rem; max-width: 53ch; }
+.skip {
+  position: absolute;
+  z-index: 2;
+  inset: .75rem auto auto .75rem;
+  transform: translateY(-200%);
+  padding: .5rem 1rem;
+  background: var(--light);
+  color: var(--pine);
+}
+.skip:focus { transform: none; }
+a:focus-visible, #purchase:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+#purchase:focus-visible { outline-offset: -5px; }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 42rem;
+  background: var(--pine);
+  color: var(--light);
+}
+.hero-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 auto;
+  width: 70%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 63%;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, var(--pine) 30%, #172a25f7 38%, #172a25d4 49%, transparent 72%);
+}
+.hero-content { padding-block: 3.5rem; }
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  width: fit-content;
+  margin-bottom: 1.05rem;
+  color: var(--poppy);
+  font-size: .8125rem;
+  font-weight: 750;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+.kicker::before { content: ''; flex: 0 0 1.2rem; height: 2px; background: currentColor; }
+.hero .kicker { color: #f3a499; }
+.hero h1 { font-size: 4.5rem; line-height: 1.02; }
+.hero h1 em { display: block; color: #f4d79e; font-weight: 400; }
+.subtitle { margin-top: .8rem; font: italic 1.3rem/1.35 var(--serif); color: #e2d7bf; }
+.lead { max-width: 25ch; margin-top: 1.4rem; font-size: 1.2rem; line-height: 1.46; }
+.hero-offer { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.35rem; margin-top: 1.65rem; }
+.price { line-height: 1.25; }
+.price strong { display: block; font-size: 1.55rem; font-weight: 720; white-space: nowrap; }
+.button {
+  display: inline-grid;
+  place-items: center;
+  min-height: 3rem;
+  padding: .72rem 1.45rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: #dceab6;
+  color: #202f19;
+  font: 750 .975rem/1.3 var(--sans);
+  text-align: center;
+  text-decoration: none;
+}
+.button:hover:not(:disabled) { background: #edf6d7; }
+.button:focus-visible { outline-color: var(--light); }
+.button:disabled { cursor: not-allowed; opacity: .7; }
+
+.preface { padding-block: 2.75rem; }
+.preface-layout, .editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 4rem;
+  align-items: start;
+}
+.preface-title { font: italic 2.1rem/1.15 var(--serif); color: var(--poppy); }
+.preface .prose, .readers .reader-note, .author .prose { color: var(--muted); }
+.readers { background: var(--leaf); }
+.reader-list { padding: 0; list-style: none; border-top: 1px solid #bbc9b9; }
+.reader-list li { padding: .82rem 0; border-bottom: 1px solid #bbc9b9; }
+.reader-note { margin-top: 1.15rem; font-style: italic; }
+.why { background: #742f33; color: var(--light); }
+.why .kicker { color: #ffd0be; }
+.why .editorial-grid { align-items: end; }
+.why .prose { color: #ffece5; }
+
+.author-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .75fr);
+  gap: 4rem;
+  align-items: center;
+}
+.author .prose, .purchase .prose { margin-top: 1.25rem; }
+.author-image { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 46%; }
+.purchase { background: var(--pine); color: var(--light); }
+.purchase .editorial-grid { align-items: center; }
+.purchase .prose { color: #e1e7db; }
+.signature { font-style: italic; }
+.purchase-offer { display: grid; justify-items: start; gap: .75rem; padding-left: 1.75rem; border-left: 1px solid #6b8073; }
+.purchase .price strong { margin-top: .4rem; font-size: 2rem; }
+.purchase-status { color: #d0d9cc; font-size: .875rem; }
+
+@media (max-width: 64rem) {
+  .hero { min-height: 38rem; }
+  .hero h1 { font-size: 3.6rem; }
+  .hero::before { background: linear-gradient(90deg, var(--pine) 30%, #172a25f7 38%, #172a25d4 52%, transparent 79%); }
+  .preface-layout, .editorial-grid, .author-layout { gap: 2.5rem; }
+  h2 { font-size: 2.35rem; }
+}
+
+@media (max-width: 45rem) {
+  .wrap { width: calc(100% - 2.5rem); }
+  .section { padding-block: 3.25rem; }
+  .hero { min-height: 0; align-items: start; }
+  .hero-image { inset: 0 0 auto; width: 100%; height: 23rem; object-position: center 68%; }
+  .hero::before {
+    height: 23rem;
+    background: linear-gradient(180deg, transparent 42%, #172a2555 62%, var(--pine) 98%);
+  }
+  .hero-content { padding: 17.75rem 0 2rem; }
+  .hero h1 { font-size: 2.45rem; }
+  .subtitle { margin-top: .5rem; font-size: 1.125rem; }
+  .lead { margin-top: .8rem; font-size: 1.1rem; }
+  .hero-offer { margin-top: 1rem; }
+  .hero-offer .price strong { font-size: 1.2rem; }
+  .preface { padding-block: 1.75rem 2.25rem; }
+  .preface-title { font-size: 1.75rem; }
+  .preface-layout, .editorial-grid, .author-layout { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
+  .author-layout { gap: 1.75rem; }
+  .author-image { max-width: 26rem; }
+  .purchase-offer { padding: 1.25rem 0 0; border-left: 0; border-top: 1px solid #6b8073; }
+  h2 { font-size: 2.1rem; }
+}
+
+@media (max-width: 23rem) {
+  .hero-image, .hero::before { height: 17rem; }
+  .hero-content { padding-top: 12.5rem; }
+  .hero h1 { font-size: 2.05rem; }
+  .hero-offer { gap: .75rem 1rem; }
+  .hero-offer .button { padding-inline: 1rem; }
+}
